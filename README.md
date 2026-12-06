@@ -31,6 +31,12 @@ The application is built using **Laravel (PHP)** for the backend and **Angular**
 - RxJS
 - HttpClient
 
+### Clone the Repository
+
+```bash
+git clone https://github.com/manojprakash712-ops/Reviewer-Matching-Board.git
+```
+
 ## Project Structure
 
 ```text
@@ -58,6 +64,7 @@ Reviewer-Matching-Board/
 │
 └── README.md
 ```
+
 
 ## Backend Setup
 
