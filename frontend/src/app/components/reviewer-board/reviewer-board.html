@@ -1,4 +1,59 @@
-<div class="container">
+<div class="app-shell">
+
+  <!-- Header -->
+  <header class="app-header">
+    <button
+      type="button"
+      class="menu-btn"
+      aria-label="Toggle navigation"
+      [attr.aria-expanded]="sidebarOpen()"
+      (click)="toggleSidebar()"
+    >
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+
+    <div class="brand">
+      <span class="brand-mark">JP</span>
+      <span class="brand-name">Journal Portal</span>
+    </div>
+
+    <div class="header-right">
+      <span class="pending-pill" title="Pending articles">
+        {{ articles().length }} pending
+      </span>
+      <div class="user">
+        <span class="avatar" aria-hidden="true">ED</span>
+        <span class="user-meta">
+          <strong>Editor</strong>
+          <small>Editorial office</small>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-body">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" [class.open]="sidebarOpen()">
+      <nav aria-label="Main navigation">
+        <p class="nav-label">Workspace</p>
+        <ul>
+          <li>
+            <a href="#" (click)="$event.preventDefault()" class="nav-item active" aria-current="page">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+              Reviewer matching
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Mobile backdrop -->
+    @if (sidebarOpen()) {
+      <div class="backdrop" (click)="toggleSidebar()"></div>
+    }
+
+    <main class="container">
 
   <header class="page-header">
     <h1>Reviewer Matching Board</h1>
@@ -146,6 +201,9 @@
 
       }
     </section>
+
+  </div>
+</main>
 
   </div>
 </div>

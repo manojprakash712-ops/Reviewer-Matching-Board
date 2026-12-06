@@ -21,8 +21,6 @@ import {
 })
 export class ReviewerBoard implements OnInit {
 
-  // Signals update the screen on their own, with or without zone.js,
-  // so "Loading..." can never get stuck after the API responds.
   articles = signal<Article[]>([]);
   reviewers = signal<Reviewer[]>([]);
   selectedArticle = signal<Article | null>(null);
@@ -36,7 +34,8 @@ export class ReviewerBoard implements OnInit {
   searchTerm = signal('');
   selectionError = signal('');
 
-  // "articleId-reviewerId" pairs assigned during this session
+  sidebarOpen = signal(false);
+
   private assignedPairs = signal<Set<string>>(new Set());
 
   filteredReviewers = computed(() => {
@@ -55,6 +54,10 @@ export class ReviewerBoard implements OnInit {
   ngOnInit(): void {
     this.loadArticles();
     this.loadReviewers();
+  }
+
+  toggleSidebar(): void {
+    this.sidebarOpen.update(open => !open);
   }
 
   // ---------- Data loading ----------
