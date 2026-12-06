@@ -68,10 +68,10 @@ Reviewer-Matching-Board/
 
 ## Backend Setup
 
-### 1. Open the backend folder
+### 1. Open the laravel-app folder
 
 ```bash
-cd backend
+cd laravel-app
 ```
 
 ### 2. Install dependencies
@@ -172,16 +172,16 @@ Request body:
 
 ### Conflict of Interest Response
 
-If the article author and reviewer belong to the same university, the backend rejects the assignment with HTTP status **409 Conflict**.
+If the article author and reviewer belong to the same institution, the backend rejects the assignment with HTTP status **409 Conflict**.
 
 ## Business Logic
 
-The main business rule is to prevent a reviewer from reviewing an article written by an author from the same university.
+The main business rule is to prevent a reviewer from reviewing an article written by an author from the same institution.
 
 Example:
 
-- Article author university: Oxford University
-- Reviewer university: Oxford University
+- Article author institution: Oxford University
+- Reviewer institution: Oxford University
 - Result: Assignment rejected.
 
 If the universities are different, the assignment is allowed.
@@ -193,13 +193,13 @@ The validation is performed on the backend to prevent bypassing the business rul
 Article and reviewer information is loaded from:
 
 ```text
-backend/storage/app/mock.json
+laravel-app/storage/app/mock-data/mock_openalex_data.json
 ```
 
 Assignment records are stored in:
 
 ```text
-backend/storage/app/assignments.json
+laravel-app/storage/app/assignments.json
 ```
 
 ## Running the Application
