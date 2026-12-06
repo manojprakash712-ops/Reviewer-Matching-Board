@@ -42,7 +42,7 @@ git clone https://github.com/manojprakash712-ops/Reviewer-Matching-Board.git
 ```text
 Reviewer-Matching-Board/
 │
-├── backend/
+├── laravel-app/
 │   ├── app/
 │   ├── routes/
 │   │   └── api.php
