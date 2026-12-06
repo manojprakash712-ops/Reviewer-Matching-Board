@@ -1,0 +1,151 @@
+<div class="container">
+
+  <header class="page-header">
+    <h1>Reviewer Matching Board</h1>
+    <p class="subtitle">Pick an article on the left, then assign a reviewer on the right.</p>
+
+    <ol class="steps" aria-label="Progress">
+      <li [class.done]="selectedArticle()" [class.current]="!selectedArticle()">1. Select article</li>
+      <li [class.current]="selectedArticle()">2. Assign reviewer</li>
+    </ol>
+  </header>
+
+  <div class="dashboard">
+
+    <!-- Articles -->
+    <section class="panel articles-section">
+      <div class="panel-head">
+        <h2>Pending articles</h2>
+        @if (!articlesLoading() && !articlesFailed()) {
+          <span class="count">{{ articles().length }}</span>
+        }
+      </div>
+
+      @if (articlesLoading()) {
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+      } @else if (articlesFailed()) {
+        <div class="empty">
+          <p>Articles could not be loaded.</p>
+          <button type="button" class="btn secondary" (click)="loadArticles()">Try again</button>
+        </div>
+      } @else if (articles().length === 0) {
+        <div class="empty">
+          <p>No pending articles right now.</p>
+          <button type="button" class="btn secondary" (click)="loadArticles()">Refresh</button>
+        </div>
+      } @else {
+
+        @for (article of articles(); track article.id) {
+          <div
+            class="article-card"
+            role="button"
+            tabindex="0"
+            [class.selected]="selectedArticle()?.id === article.id"
+            [attr.aria-pressed]="selectedArticle()?.id === article.id"
+            (click)="selectArticle(article)"
+            (keydown.enter)="selectArticle(article)"
+            (keydown.space)="selectArticle(article); $event.preventDefault()"
+          >
+            <h3>{{ article.title }}</h3>
+            <p class="meta"><strong>Author:</strong> {{ article.author.name }}</p>
+            <p class="meta"><strong>University:</strong> {{ article.author.institution }}</p>
+
+            <span class="pick">
+              {{ selectedArticle()?.id === article.id ? '✓ Selected' : 'Select article' }}
+            </span>
+          </div>
+        }
+
+      }
+    </section>
+
+    <!-- Reviewers -->
+    <section class="panel reviewers-section">
+      <div class="panel-head">
+        <h2>Available reviewers</h2>
+      </div>
+
+      @if (selectedArticle(); as article) {
+
+        <div class="selected-box">
+          <span class="label">Reviewing</span>
+          <strong>{{ article.title }}</strong>
+          <span class="meta">Author's university: {{ article.author.institution }}</span>
+        </div>
+
+        @if (reviewersLoading()) {
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+        } @else if (reviewersFailed()) {
+          <div class="empty">
+            <p>Reviewers could not be loaded.</p>
+            <button type="button" class="btn secondary" (click)="loadReviewers()">Try again</button>
+          </div>
+        } @else {
+
+          <input
+            class="search"
+            type="search"
+            placeholder="Search by name or keyword"
+            aria-label="Search reviewers"
+            [value]="searchTerm()"
+            (input)="searchTerm.set($any($event.target).value)"
+          />
+
+          @for (reviewer of filteredReviewers(); track reviewer.id) {
+
+            <div class="reviewer-card">
+
+              <div class="reviewer-info">
+                <h3>{{ reviewer.name }}</h3>
+                <p class="meta">{{ reviewer.institution }}</p>
+
+                <div class="chips">
+                  @for (kw of reviewer.keywords ?? []; track kw) {
+                    <span class="chip">{{ kw }}</span>
+                  } @empty {
+                    <span class="meta">No keywords listed</span>
+                  }
+                </div>
+              </div>
+
+              <button
+                type="button"
+                class="btn primary"
+                [disabled]="assigningReviewerId() !== null || isAssigned(reviewer)"
+                (click)="assignReviewer(reviewer)"
+              >
+                @if (assigningReviewerId() === reviewer.id) {
+                  Assigning…
+                } @else if (isAssigned(reviewer)) {
+                  ✓ Assigned
+                } @else {
+                  Assign reviewer
+                }
+              </button>
+
+            </div>
+
+          } @empty {
+            <div class="empty">
+              <p>
+                {{ searchTerm() ? 'No reviewers match "' + searchTerm() + '".' : 'No reviewers available.' }}
+              </p>
+            </div>
+          }
+
+        }
+
+      } @else {
+
+        <div class="empty" [class.attention]="selectionError()">
+          <p>{{ selectionError() || 'Select an article to see who can review it.' }}</p>
+        </div>
+
+      }
+    </section>
+
+  </div>
+</div>
